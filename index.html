@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- GitHub Pages はレスポンスヘッダーを設定できないので、CSPはここに置く。
+     （_headers に書いたぶんは Cloudflare 側でしか効かない）
+     frame-ancestors は meta では無視される仕様なので入れていない。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
 <title>Eigo Kono (Ayden)</title>
 <meta name="description" content="Exploring a new delivery experience in Japan: receiving parcels based on when and where you can actually be, instead of one fixed address. / 日本の不在配送・再配達を減らす、物流の受取体験を検討しています。">
 <meta name="theme-color" content="#0a0c12">

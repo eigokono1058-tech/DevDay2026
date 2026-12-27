@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- GitHub Pages はレスポンスヘッダーを設定できないので、CSPはここに置く。
+     （_headers に書いたぶんは Cloudflare 側でしか効かない）
+     frame-ancestors は meta では無視される仕様なので入れていない。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
 <title>DELIVERY OS — Receiving infrastructure for the age of AI agents</title>
 <meta name="description" content="AIエージェントが発注まで自動化しても、荷物は物理的に届く。受け取る場所と時間を自分で選べるようにする構想。 / Even when AI agents order everything, goods still arrive physically. Letting people choose where and when they take delivery.">
 <meta name="theme-color" content="#0a0c12">

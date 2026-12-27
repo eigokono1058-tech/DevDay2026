@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- GitHub Pages はレスポンスヘッダーを設定できないので、CSPはここに置く。
+     （_headers に書いたぶんは Cloudflare 側でしか効かない）
+     frame-ancestors は meta では無視される仕様なので入れていない。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
 <title>当日メンターにお伺いしたいこと — Eigo (Ayden) Kono</title>
 <meta name="description" content="OpenAI DevDay 2026 のメンターセッションでお伺いしたいこと。The questions I am bringing to the mentor session at OpenAI DevDay 2026.">
 <meta name="theme-color" content="#0a0c12">
