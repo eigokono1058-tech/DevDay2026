@@ -2,6 +2,23 @@
 # 書き方は .gitignore と同じ。
 # サイト本体（index.html / app / pitch / launchpad / qr / assets）は配信する。
 
+# 秘密の情報。いちばん上に置く。
+#
+# 注意: wrangler deploy は .gitignore を見ない。git ではなく手元のフォルダを
+# そのままアップロードするので、.gitignore に書いてあっても意味がない。
+# Workers は Pages と違い、既定の除外を一切しない（node_modules も .git も、
+# 書かなければアップロードされる）。ここに書き漏らすと、たとえば
+# https://<worker>/.env を開くだけで誰でもAPIキーを読める。
+# /.env は自動巡回ボットが最も高頻度で叩くパスのひとつ。
+#
+# 参照: https://developers.cloudflare.com/workers/static-assets/binding/#ignoring-assets
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+
 # Worker本体と設定
 worker
 wrangler.jsonc
